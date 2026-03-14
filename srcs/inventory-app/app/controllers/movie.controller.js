@@ -1,3 +1,4 @@
+const { Op } = require("sequelize");
 const Movie = require("../models/movie.model");
 
 exports.create = async (req, res) => {
@@ -6,7 +7,11 @@ exports.create = async (req, res) => {
 };
 
 exports.findAll = async (req, res) => {
-  const movies = await Movie.findAll();
+  const where = {};
+  if (req.query.title) {
+    where.title = { [Op.iLike]: `%${req.query.title}%` };
+  }
+  const movies = await Movie.findAll({ where });
   res.json(movies);
 };
 

@@ -1,14 +1,13 @@
 # Dependencies
 node_modules/
 
-# Environment and secrets (never commit credentials)
-.env
+# Environment (per project, root .env is committed; optional local overrides below)
 .env.local
 .env.*.local
-.env.development
-.env.test
-.env.production
 *.pem
+
+# Vagrant
+.vagrant/
 
 # Logs and runtime
 logs/

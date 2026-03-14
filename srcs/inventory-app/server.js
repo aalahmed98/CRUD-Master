@@ -6,7 +6,9 @@ const app = express();
 
 app.use(bodyParser.json());
 
-sequelize.sync();
+sequelize.sync().catch((err) => {
+  console.error("DB sync failed:", err.message);
+});
 
 const movieRoutes = require("./app/routes/movie.routes");
 app.use("/api", movieRoutes);

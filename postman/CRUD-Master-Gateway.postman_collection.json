@@ -1,0 +1,100 @@
+{
+  "info": {
+    "name": "CRUD Master API Gateway",
+    "description": "Gateway endpoints for Inventory (movies) and Billing. Set baseUrl to http://192.168.56.10:3000 or use {{GATEWAY_IP}}:{{GATEWAY_PORT}}.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "GATEWAY_IP", "value": "192.168.56.10" },
+    { "key": "GATEWAY_PORT", "value": "3000" },
+    { "key": "baseUrl", "value": "http://192.168.56.10:3000" }
+  ],
+  "item": [
+    {
+      "name": "Movies",
+      "item": [
+        {
+          "name": "GET all movies",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/movies"
+          }
+        },
+        {
+          "name": "GET movies by title",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/movies?title=A new movie", "host": ["{{baseUrl}}"], "path": ["api", "movies"], "query": [{ "key": "title", "value": "A new movie" }] }
+          }
+        },
+        {
+          "name": "POST create movie",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"A new movie\",\n  \"description\": \"Very short description\"\n}"
+            },
+            "url": "{{baseUrl}}/api/movies"
+          }
+        },
+        {
+          "name": "DELETE all movies",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/movies"
+          }
+        },
+        {
+          "name": "GET movie by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/movies/1"
+          }
+        },
+        {
+          "name": "PUT update movie",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated title\",\n  \"description\": \"Updated description\"\n}"
+            },
+            "url": "{{baseUrl}}/api/movies/1"
+          }
+        },
+        {
+          "name": "DELETE movie by id",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/movies/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Billing",
+      "item": [
+        {
+          "name": "POST billing order",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"20\",\n  \"number_of_items\": \"99\",\n  \"total_amount\": \"250\"\n}"
+            },
+            "url": "{{baseUrl}}/api/billing"
+          }
+        }
+      ]
+    }
+  ]
+}
